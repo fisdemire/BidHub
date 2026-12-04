@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="deploy/BidHub.Compose.dcproj" Id="b1d3a6c4-5e1f-4b6e-9c0e-7d2f3a8b1c11">
+    <Build />
+  </Project>
+  <Project Path="src/Auctions/Auctions.csproj" />
+</Solution>
