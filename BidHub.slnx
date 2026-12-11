@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="BidHub.Auctions/BidHub.Auctions.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="src/BidHub.Auctions/BidHub.Auctions.csproj" />
 </Solution>
