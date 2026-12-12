@@ -1,6 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BidHub.Auctions.Domain;
+using Microsoft.EntityFrameworkCore;
 
-namespace BidHub.Auctions;
+namespace BidHub.Auctions.Data;
 
 public class AuctionsDbContext(DbContextOptions<AuctionsDbContext> options) : DbContext(options)
 {

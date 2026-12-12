@@ -1,4 +1,4 @@
-﻿namespace BidHub.Auctions;
+﻿namespace BidHub.Auctions.Domain;
 
 public class Auction
 {
@@ -10,11 +10,4 @@ public class Auction
     public Guid SellerId { get; set; }
     public DateTime EndsAtUtc { get; set; }
     public AuctionStatus Status { get; set; } = AuctionStatus.Active;
-}
-
-public enum AuctionStatus
-{
-    Active,
-    Closed,
-    Cancelled
 }
