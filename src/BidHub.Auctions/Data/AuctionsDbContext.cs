@@ -16,6 +16,7 @@ public class AuctionsDbContext(DbContextOptions<AuctionsDbContext> options) : Db
             e.Property(a => a.StartingPrice).HasPrecision(18, 2);
             e.Property(a => a.CurrentPrice).HasPrecision(18, 2);
             e.Property(a => a.Status).HasConversion<string>().HasMaxLength(20);
+            e.Property(a => a.Version).IsRowVersion();
         });
     }
 }

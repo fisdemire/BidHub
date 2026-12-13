@@ -10,12 +10,13 @@ public static class AuctionEndpoints
     public static void MapAuctionEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/auctions").WithTags("Auctions");
-
+    
         group.MapGet("/", GetAll);
         group.MapGet("/{id:guid}", GetById);
         group.MapPost("/", Create);
         group.MapPut("/{id:guid}", Update);
         group.MapPost("/{id:guid}/cancel", Cancel);
+        group.MapPost("/{id:guid}/bids", PlaceBid);
     }
 
     static async Task<Ok<List<Auction>>> GetAll(IAuctionService service, AuctionStatus? status) =>
@@ -43,7 +44,10 @@ public static class AuctionEndpoints
     static async Task<Results<Ok<Auction>, NotFound, ValidationProblem, ProblemHttpResult>> Cancel(
         Guid id, IAuctionService service) =>
         ToHttp(await service.CancelAsync(id));
-
+    static async Task<Results<Ok<Auction>, NotFound, ValidationProblem, ProblemHttpResult>> PlaceBid(
+        Guid id, PlaceBidRequest request, IAuctionService service) =>
+        ToHttp(await service.PlaceBidAsync(id, request));
+    
     static Results<Ok<Auction>, NotFound, ValidationProblem, ProblemHttpResult> ToHttp(
         ServiceResult<Auction> result) =>
         result.Error switch

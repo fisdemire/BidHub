@@ -8,7 +8,9 @@ public interface IAuctionRepository
     Task<List<Auction>> GetAllAsync(AuctionStatus? status);
     Task<Auction?> GetByIdAsync(Guid id);
     void Add(Auction auction);
-    Task SaveChangesAsync();
+
+    /// <returns>false, если лот изменили параллельно (конфликт версий)</returns>
+    Task<bool> TrySaveChangesAsync();
 }
 
 public class AuctionRepository(AuctionsDbContext db) : IAuctionRepository
@@ -27,5 +29,16 @@ public class AuctionRepository(AuctionsDbContext db) : IAuctionRepository
 
     public void Add(Auction auction) => db.Auctions.Add(auction);
 
-    public Task SaveChangesAsync() => db.SaveChangesAsync();
+    public async Task<bool> TrySaveChangesAsync()
+    {
+        try
+        {
+            await db.SaveChangesAsync();
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return false;
+        }
+    }
 }
